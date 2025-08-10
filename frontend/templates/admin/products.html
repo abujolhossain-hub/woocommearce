@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Products</h2>
+<a href="{{ url_for('admin_product_new') }}">Add New Product</a>
+<table>
+<tr><th>ID</th><th>Title</th><th>Price</th><th>Stock</th></tr>
+{% for p in products %}
+<tr>
+  <td>{{ p.id }}</td>
+  <td>{{ p.title }}</td>
+  <td>{{ p.price }}</td>
+  <td>{{ p.stock }}</td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

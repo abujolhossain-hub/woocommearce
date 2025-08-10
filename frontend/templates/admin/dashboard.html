@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+<p>Total products: {{ total_products }}</p>
+<p>Total orders: {{ total_orders }}</p>
+<p>Total revenue: {{ total_revenue }}</p>
+<a href="{{ url_for('admin_products') }}">Manage Products</a>
+<h3>Recent Orders</h3>
+<ul>
+{% for o in recent_orders %}
+  <li>Order #{{ o.id }} - {{ o.total_amount }} - {{ o.order_status }}</li>
+{% endfor %}
+</ul>
+{% endblock %}

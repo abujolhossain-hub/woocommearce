@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Featured Products</h1>
+<div class="grid">
+  {% for p in products %}
+  <div class="card">
+    <a href="{{ url_for('product_detail', pid=p.id) }}">
+      {% if p.images|length %}
+      <img src="{{ url_for('static', filename=p.images[0].image_path.split('static/')[-1]) }}" alt="{{ p.title }}" />
+      {% endif %}
+      <h3>{{ p.title }}</h3>
+      <p>৳ {{ p.price }}</p>
+    </a>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
